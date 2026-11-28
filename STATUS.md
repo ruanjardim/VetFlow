@@ -1,6 +1,6 @@
 # VetFlow Status
 
-Updated: 2026-11-12
+Updated: 2026-11-28
 
 ## Current State
 
@@ -39,10 +39,15 @@ The local working tree was clean before this documentation pass.
   hashes under a shared receipt UUID. This closes the software portion of the
   commercial legal gate, not the pending counsel/operational review.
 
-- Security dependencies were refreshed on 2026-11-06 after advisories released
-  on 2026-11-04: Symfony HTTP Foundation, HTTP Kernel, Routing and YAML are
-  locked at 7.4.23. `composer audit --locked` and the production-only npm audit
-  report no known advisories at this delivery.
+- Security dependencies were refreshed again on 2026-11-28 after five Symfony
+  advisories released on 2026-11-25. HTTP Foundation and HTTP Kernel are locked
+  at 7.4.25; Routing, Mailer, MIME and VarDumper are locked at 7.4.24, with the
+  compatible Email Validator 4.0.5. `composer audit --locked` and the
+  production-only npm audit report no known advisories at this delivery.
+- A read-only dependency security workflow now audits both committed lock files
+  every day and on manual demand. Composer and production npm checks run
+  independently with bounded timeouts, so an advisory published between code
+  changes becomes visible without installing or executing third-party packages.
 - Public launch pricing is now explicit and aligned with the SaaS plan records:
   Essencial at R$ 97/month for up to 3 users, Profissional at R$ 197/month
   for up to 6 users, and Completo at R$ 347/month for up to 15 users. Annual
@@ -516,11 +521,16 @@ Those repositories reinforced the same conclusion: the public-facing gap in this
 
 ## Next Recommended Pilot Slice
 
-1. Confirm the KingHost contract gate and provision the isolated staging
-   environment without real clinic data.
-2. Perform and record a database backup/restore drill in an isolated
-   environment.
-3. Validate persistent storage, the bounded queue cron, and the complete
-   release checklist against staging.
-4. Publish release notes when the first pilot scope and support owner are
-   defined.
+1. Refresh the Hostinger backup/restore, runtime-probe, release-identity and
+   12-item smoke evidence before the next production release.
+2. Provision a separate staging environment with fictitious data before any
+   high-risk schema or provider-integration change. The KingHost runbook is
+   retained only as historical staging guidance, not as the current target.
+3. Run and formally record the first Banho & Tosa pilot with its eight-item
+   operational checklist, release scope, support owner and release notes.
+4. Exercise the bounded prepared-device offline PDV flow, including an offline
+   reload, consecutive supported sales, idempotent resynchronization and
+   visible stock, cash or payment conflicts. Do not widen the supported scope
+   until that evidence is reviewed.
+5. Complete the commercial, legal and LGPD operating decisions that still
+   require named human owners and external review.

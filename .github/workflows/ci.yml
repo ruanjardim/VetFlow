@@ -7,10 +7,15 @@ on:
       - 0-hostinger-production
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Laravel tests and frontend build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -24,6 +29,9 @@ jobs:
           php-version: "8.2"
           extensions: dom, curl, fileinfo, filter, libxml, mbstring, xmlreader, zip, pdo, sqlite3, pdo_sqlite
           coverage: none
+
+      - name: Verify project documentation state
+        run: php scripts/verify-project-state.php
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -85,6 +93,7 @@ jobs:
   postgres-migrations:
     name: PostgreSQL migration compatibility
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     services:
       postgres:

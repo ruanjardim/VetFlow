@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-11-28
+
+- Patched five Symfony security advisories published on 2026-11-25 by updating
+  HTTP Foundation and HTTP Kernel to 7.4.25 and Routing, Mailer, MIME and
+  VarDumper to 7.4.24. The compatible Email Validator moved to 4.0.5; locked
+  Composer and production npm audits are clean after the update.
+- Added a daily and manually dispatchable dependency-security workflow with
+  independent, read-only Composer and production npm lock audits. Project-state
+  validation now protects this monitoring contract from silent removal.
+- Reconciled the repository's current-status and roadmap priorities with the
+  delivered Hostinger production path and bounded prepared-device offline PDV.
+  KingHost remains historical staging guidance instead of an active target.
+- Added a dependency-free project-state verifier for the documentation indexes
+  and the current operational invariants, and wired it into CI for fast failure
+  before dependency installation.
+- Added workflow concurrency cancellation and explicit job timeouts so obsolete
+  branch/PR runs do not consume the full Laravel and migration pipelines.
+
 ## 2026-10-30
 
 - Added clinic-scoped variable-weight EAN-13 labels to the PDV. Each clinic
