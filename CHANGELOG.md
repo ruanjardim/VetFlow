@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-28
+
+- Reconciled the repository's current-status and roadmap priorities with the
+  delivered Hostinger production path and bounded prepared-device offline PDV.
+  KingHost remains historical staging guidance instead of an active target.
+- Added a dependency-free project-state verifier for the documentation indexes
+  and the current operational invariants, and wired it into CI for fast failure
+  before dependency installation.
+- Added workflow concurrency cancellation and explicit job timeouts so obsolete
+  branch/PR runs do not consume the full Laravel and migration pipelines.
+
 ## 2026-10-30
 
 - Added clinic-scoped variable-weight EAN-13 labels to the PDV. Each clinic

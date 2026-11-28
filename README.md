@@ -101,6 +101,8 @@ php artisan optimize:clear
 - [Roadmap](docs/ROADMAP.md)
 - [CI guide](docs/ci.md)
 - [Deployment guide](docs/deployment.md)
+- [Hostinger production runbook](docs/deployment/hostinger-production.md)
+- [Hostinger incident response](docs/deployment/hostinger-incident-response.md)
 - [Render demonstration deployment](docs/deploy/render.md)
 - [Release checklist](docs/release-checklist.md)
 - [Engineering process](docs/engineering-process.md)

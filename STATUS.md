@@ -1,6 +1,6 @@
 # VetFlow Status
 
-Updated: 2026-11-12
+Updated: 2026-11-28
 
 ## Current State
 
@@ -516,11 +516,16 @@ Those repositories reinforced the same conclusion: the public-facing gap in this
 
 ## Next Recommended Pilot Slice
 
-1. Confirm the KingHost contract gate and provision the isolated staging
-   environment without real clinic data.
-2. Perform and record a database backup/restore drill in an isolated
-   environment.
-3. Validate persistent storage, the bounded queue cron, and the complete
-   release checklist against staging.
-4. Publish release notes when the first pilot scope and support owner are
-   defined.
+1. Refresh the Hostinger backup/restore, runtime-probe, release-identity and
+   12-item smoke evidence before the next production release.
+2. Provision a separate staging environment with fictitious data before any
+   high-risk schema or provider-integration change. The KingHost runbook is
+   retained only as historical staging guidance, not as the current target.
+3. Run and formally record the first Banho & Tosa pilot with its eight-item
+   operational checklist, release scope, support owner and release notes.
+4. Exercise the bounded prepared-device offline PDV flow, including an offline
+   reload, consecutive supported sales, idempotent resynchronization and
+   visible stock, cash or payment conflicts. Do not widen the supported scope
+   until that evidence is reviewed.
+5. Complete the commercial, legal and LGPD operating decisions that still
+   require named human owners and external review.
