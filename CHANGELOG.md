@@ -2,6 +2,10 @@
 
 ## 2026-11-28
 
+- Patched five Symfony security advisories published on 2026-11-25 by updating
+  HTTP Foundation and HTTP Kernel to 7.4.25 and Routing, Mailer, MIME and
+  VarDumper to 7.4.24. The compatible Email Validator moved to 4.0.5; locked
+  Composer and production npm audits are clean after the update.
 - Reconciled the repository's current-status and roadmap priorities with the
   delivered Hostinger production path and bounded prepared-device offline PDV.
   KingHost remains historical staging guidance instead of an active target.
