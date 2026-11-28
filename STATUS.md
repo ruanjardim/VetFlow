@@ -44,6 +44,10 @@ The local working tree was clean before this documentation pass.
   at 7.4.25; Routing, Mailer, MIME and VarDumper are locked at 7.4.24, with the
   compatible Email Validator 4.0.5. `composer audit --locked` and the
   production-only npm audit report no known advisories at this delivery.
+- A read-only dependency security workflow now audits both committed lock files
+  every day and on manual demand. Composer and production npm checks run
+  independently with bounded timeouts, so an advisory published between code
+  changes becomes visible without installing or executing third-party packages.
 - Public launch pricing is now explicit and aligned with the SaaS plan records:
   Essencial at R$ 97/month for up to 3 users, Profissional at R$ 197/month
   for up to 6 users, and Completo at R$ 347/month for up to 15 users. Annual

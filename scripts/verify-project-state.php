@@ -64,6 +64,7 @@ $docsIndex = readProjectFile($root, 'docs/README.md', $errors);
 $status = readProjectFile($root, 'STATUS.md', $errors);
 $roadmap = readProjectFile($root, 'docs/ROADMAP.md', $errors);
 $context = readProjectFile($root, 'docs/PROJECT_CONTEXT.md', $errors);
+$securityWorkflow = readProjectFile($root, '.github/workflows/security-audit.yml', $errors);
 
 verifyIndexLinks($root, 'README.md', $readme, $errors);
 verifyIndexLinks($root, 'docs/README.md', $docsIndex, $errors);
@@ -107,6 +108,24 @@ if (! str_contains($context, 'Production runs on Hostinger shared Linux hosting'
 
 if (! str_contains($readme, '(docs/deployment/hostinger-production.md)')) {
     $errors[] = 'README.md must link to the active Hostinger production runbook.';
+}
+
+$securityWorkflowRequirements = [
+    'schedule:' => 'a scheduled trigger',
+    'workflow_dispatch:' => 'a manual trigger',
+    'permissions:' => 'an explicit permissions boundary',
+    'contents: read' => 'read-only repository access',
+    'composer audit --locked --no-interaction' => 'a locked Composer audit',
+    'npm audit --package-lock-only --omit=dev --audit-level=high' => 'a production npm lock audit',
+];
+
+foreach ($securityWorkflowRequirements as $requirement => $description) {
+    if (! str_contains($securityWorkflow, $requirement)) {
+        $errors[] = sprintf(
+            '.github/workflows/security-audit.yml must keep %s.',
+            $description,
+        );
+    }
 }
 
 if ($errors !== []) {

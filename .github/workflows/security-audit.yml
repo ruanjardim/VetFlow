@@ -1,0 +1,50 @@
+name: Dependency security audit
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-security-audit
+  cancel-in-progress: true
+
+jobs:
+  composer-audit:
+    name: Composer locked dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+          coverage: none
+
+      - name: Audit locked PHP dependencies
+        run: composer audit --locked --no-interaction
+
+  npm-audit:
+    name: Production npm lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Audit production Node dependencies
+        run: npm audit --package-lock-only --omit=dev --audit-level=high
